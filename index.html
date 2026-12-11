@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#183b75">
+  <title>PalmVision AI — ភាពត្រូវគ្នា</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <a class="brand" href="#" aria-label="PalmVision AI home">
+      <span class="brand-mark">✋</span><span>PalmVision <b>AI</b></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#home" data-km="ទំព័រដើម" data-en="Home">ទំព័រដើម</a>
+      <a href="#matching" data-km="ភាពត្រូវគ្នា" data-en="Matching">ភាពត្រូវគ្នា</a>
+      <a href="#zodiac" id="navZodiac" data-km="តារានិករទាំង១២" data-en="12 Zodiac">តារានិករទាំង១២</a>
+      <a href="#scanner" id="navScanner" data-km="ស្កេនបាតដៃ" data-en="Palm Scanner">ស្កេនបាតដៃ</a>
+      <a href="#about" data-km="អំពីប្រព័ន្ធ" data-en="About">អំពីប្រព័ន្ធ</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language">
+        <span class="lang-en">EN</span><span class="lang-divider">|</span><span class="lang-km active">ខ្មែរ</span>
+      </button>
+      <a class="nav-cta" href="#matching" data-km="ចាប់ផ្តើម" data-en="Get Started">ចាប់ផ្តើម</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-inner">
+        <p class="eyebrow" data-km="បច្ចេកវិទ្យាស្កេនបាតដៃ" data-en="PALM SCANNING TECHNOLOGY">បច្ចេកវិទ្យាស្កេនបាតដៃ</p>
+        <h1 data-km="ភាពត្រូវគ្នា" data-en="Palm Matching">ភាពត្រូវគ្នា</h1>
+        <p class="hero-copy" data-km="ប្រៀបធៀបព័ត៌មាន និងបាតដៃពីរផ្នែកក្នុងផ្ទាំងតែមួយ។" data-en="Compare information and palm scan panels side by side in one simple workspace.">ប្រៀបធៀបព័ត៌មាន និងបាតដៃពីរផ្នែកក្នុងផ្ទាំងតែមួយ។</p>
+        <div class="clock-pill"><span class="live-dot"></span><span id="dateTime">កំពុងផ្ទុក...</span></div>
+      </div>
+    </section>
+
+    <section class="workspace" id="matching">
+      <div class="tabs" role="tablist" aria-label="Matching mode">
+        <button class="tab active" data-mode="details" role="tab" aria-selected="true" data-km="ព័ត៌មានលម្អិត" data-en="Details">ព័ត៌មានលម្អិត</button>
+        <button class="tab" data-mode="zodiac" role="tab" aria-selected="false" data-km="តារានិករទាំង១២" data-en="12 Zodiac">តារានិករទាំង១២</button>
+        <button class="tab" data-mode="palm" role="tab" aria-selected="false" data-km="ស្កេនបាតដៃ" data-en="Palm Scan">ស្កេនបាតដៃ</button>
+      </div>
+
+      <div class="panel-grid" id="detailsPanel">
+        <article class="panel">
+          <div class="panel-heading"><span class="panel-number">01</span><h2 data-km="ព័ត៌មានមនុស្សទីមួយ" data-en="Person One">ព័ត៌មានមនុស្សទីមួយ</h2></div>
+          <label for="leftName" data-km="ឈ្មោះ" data-en="Name">ឈ្មោះ</label>
+          <input id="leftName" type="text" placeholder="បញ្ចូលឈ្មោះ / Enter name">
+          <div class="field-row">
+            <div><label for="leftDate" data-km="កាលបរិច្ឆេទ" data-en="Date">កាលបរិច្ឆេទ</label><input id="leftDate" type="date"></div>
+            <div><label for="leftTime" data-km="ម៉ោង" data-en="Time">ម៉ោង</label><input id="leftTime" type="time"></div>
+          </div>
+          <label for="leftDetailsZodiac" data-km="តារានិករ (ស្វ័យប្រវត្តិពីថ្ងៃកំណើត ឬជ្រើសរើស)" data-en="Zodiac Sign (auto from birth date or select)">តារានិករ (ស្វ័យប្រវត្តិពីថ្ងៃកំណើត ឬជ្រើសរើស)</label>
+          <select id="leftDetailsZodiac" class="zodiac-select"></select>
+          <div class="zodiac-mini-badge hidden" id="leftDetailsZodiacBadge"></div>
+          <label class="check-line"><input type="checkbox" id="leftConfirm"><span data-km="បានបញ្ជាក់ព័ត៌មាន" data-en="Information confirmed">បានបញ្ជាក់ព័ត៌មាន</span></label>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading"><span class="panel-number">02</span><h2 data-km="ព័ត៌មានមនុស្សទីពីរ" data-en="Person Two">ព័ត៌មានមនុស្សទីពីរ</h2></div>
+          <label for="rightName" data-km="ឈ្មោះ" data-en="Name">ឈ្មោះ</label>
+          <input id="rightName" type="text" placeholder="បញ្ចូលឈ្មោះ / Enter name">
+          <div class="field-row">
+            <div><label for="rightDate" data-km="កាលបរិច្ឆេទ" data-en="Date">កាលបរិច្ឆេទ</label><input id="rightDate" type="date"></div>
+            <div><label for="rightTime" data-km="ម៉ោង" data-en="Time">ម៉ោង</label><input id="rightTime" type="time"></div>
+          </div>
+          <label for="rightDetailsZodiac" data-km="តារានិករ (ស្វ័យប្រវត្តិពីថ្ងៃកំណើត ឬជ្រើសរើស)" data-en="Zodiac Sign (auto from birth date or select)">តារានិករ (ស្វ័យប្រវត្តិពីថ្ងៃកំណើត ឬជ្រើសរើស)</label>
+          <select id="rightDetailsZodiac" class="zodiac-select"></select>
+          <div class="zodiac-mini-badge hidden" id="rightDetailsZodiacBadge"></div>
+          <label class="check-line"><input type="checkbox" id="rightConfirm"><span data-km="បានបញ្ជាក់ព័ត៌មាន" data-en="Information confirmed">បានបញ្ជាក់ព័ត៌មាន</span></label>
+        </article>
+      </div>
+
+      <div class="zodiac-workspace hidden" id="zodiacPanel">
+        <div class="zodiac-toolbar">
+          <button type="button" class="tool-pill" id="swapZodiacBtn" data-km="⇄ ប្តូរមនុស្សទី១ និងទី២" data-en="⇄ Swap Signs">⇄ ប្តូរមនុស្សទី១ និងទី២</button>
+          <button type="button" class="tool-pill" id="randomZodiacBtn" data-km="✦ សាកល្បងគូចៃដន្យ" data-en="✦ Random Pair">✦ សាកល្បងគូចៃដន្យ</button>
+        </div>
+        <div class="panel-grid">
+          <article class="panel">
+            <div class="panel-heading"><span class="panel-number">01</span><h2 data-km="តារានិករមនុស្សទីមួយ" data-en="Person One Zodiac">តារានិករមនុស្សទីមួយ</h2></div>
+            <label for="leftZodiacSelect" data-km="ជ្រើសរើសតារានិករ" data-en="Select Zodiac Sign">ជ្រើសរើសតារានិករ</label>
+            <select id="leftZodiacSelect" class="zodiac-select"></select>
+            <div class="zodiac-profile-card" id="leftZodiacProfile"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading"><span class="panel-number">02</span><h2 data-km="តារានិករមនុស្សទីពីរ" data-en="Person Two Zodiac">តារានិករមនុស្សទីពីរ</h2></div>
+            <label for="rightZodiacSelect" data-km="ជ្រើសរើសតារានិករ" data-en="Select Zodiac Sign">ជ្រើសរើសតារានិករ</label>
+            <select id="rightZodiacSelect" class="zodiac-select"></select>
+            <div class="zodiac-profile-card" id="rightZodiacProfile"></div>
+          </article>
+        </div>
+      </div>
+
+      <div class="panel-grid palm-grid hidden" id="palmPanel">
+        <article class="panel scan-panel">
+          <div class="panel-heading"><span class="panel-number">01</span><h2 data-km="បាតដៃមនុស្សទីមួយ" data-en="Person One Palm">បាតដៃមនុស្សទីមួយ</h2></div>
+          <label for="leftPalmName" data-km="ឈ្មោះ" data-en="Name">ឈ្មោះ</label>
+          <input id="leftPalmName" type="text" placeholder="បញ្ចូលឈ្មោះ / Enter name">
+          <label class="scan-label" data-km="ផ្ទៃស្កេនបាតដៃ" data-en="Palm scan area">ផ្ទៃស្កេនបាតដៃ</label>
+          <div class="scanner" id="leftScanner"><div class="scan-grid"></div><div class="palm-art">✋</div><img class="palm-preview hidden" id="leftPreview" alt="Person One palm preview"><div class="scan-line"></div><span class="scan-hint" data-km="ដាក់បាតដៃក្នុងតំបន់នេះ ឬ Upload រូបភាព" data-en="Place palm here or upload an image">ដាក់បាតដៃក្នុងតំបន់នេះ ឬ Upload រូបភាព</span></div>
+          <label class="upload-button" for="leftUpload"><span aria-hidden="true">＋</span> <span data-km="បញ្ចូលរូបភាពបាតដៃ" data-en="Upload palm image">បញ្ចូលរូបភាពបាតដៃ</span></label>
+          <input class="file-input" id="leftUpload" type="file" accept="image/*">
+          <p class="upload-name" id="leftUploadName"></p>
+          <button class="scan-button" data-scan="left" data-km="ចាប់ផ្តើមស្កេន" data-en="Start Scan">ចាប់ផ្តើមស្កេន</button>
+          <p class="scan-status" id="leftStatus" aria-live="polite" data-km="មិនទាន់បានស្កេន" data-en="Not scanned yet">មិនទាន់បានស្កេន</p>
+        </article>
+        <article class="panel scan-panel">
+          <div class="panel-heading"><span class="panel-number">02</span><h2 data-km="បាតដៃមនុស្សទីពីរ" data-en="Person Two Palm">បាតដៃមនុស្សទីពីរ</h2></div>
+          <label for="rightPalmName" data-km="ឈ្មោះ" data-en="Name">ឈ្មោះ</label>
+          <input id="rightPalmName" type="text" placeholder="បញ្ចូលឈ្មោះ / Enter name">
+          <label class="scan-label" data-km="ផ្ទៃស្កេនបាតដៃ" data-en="Palm scan area">ផ្ទៃស្កេនបាតដៃ</label>
+          <div class="scanner" id="rightScanner"><div class="scan-grid"></div><div class="palm-art">✋</div><img class="palm-preview hidden" id="rightPreview" alt="Person Two palm preview"><div class="scan-line"></div><span class="scan-hint" data-km="ដាក់បាតដៃក្នុងតំបន់នេះ ឬ Upload រូបភាព" data-en="Place palm here or upload an image">ដាក់បាតដៃក្នុងតំបន់នេះ ឬ Upload រូបភាព</span></div>
+          <label class="upload-button" for="rightUpload"><span aria-hidden="true">＋</span> <span data-km="បញ្ចូលរូបភាពបាតដៃ" data-en="Upload palm image">បញ្ចូលរូបភាពបាតដៃ</span></label>
+          <input class="file-input" id="rightUpload" type="file" accept="image/*">
+          <p class="upload-name" id="rightUploadName"></p>
+          <button class="scan-button" data-scan="right" data-km="ចាប់ផ្តើមស្កេន" data-en="Start Scan">ចាប់ផ្តើមស្កេន</button>
+          <p class="scan-status" id="rightStatus" aria-live="polite" data-km="មិនទាន់បានស្កេន" data-en="Not scanned yet">មិនទាន់បានស្កេន</p>
+        </article>
+      </div>
+
+      <div class="match-actions">
+        <button id="matchBtn" class="primary-button" data-km="ពិនិត្យភាពត្រូវគ្នា" data-en="Check Match">ពិនិត្យភាពត្រូវគ្នា</button>
+        <button id="resetBtn" class="secondary-button" data-km="សម្អាតទិន្នន័យ" data-en="Reset">សម្អាតទិន្នន័យ</button>
+      </div>
+      <div class="result hidden" id="result" aria-live="polite"></div>
+
+      <div class="zodiac-explorer hidden" id="zodiacExplorer">
+        <div class="zodiac-explorer-head">
+          <h3 data-km="តារាងភាពត្រូវគ្នា និងមិនត្រូវគ្នានៃតារានិករទាំង១២" data-en="12 Zodiac Signs Compatibility &amp; Incompatibility Guide">តារាងភាពត្រូវគ្នា និងមិនត្រូវគ្នានៃតារានិករទាំង១២</h3>
+          <p data-km="ចុចលើតារានិករណាមួយដើម្បីមើលភាគរយត្រូវគ្នា និងមិនត្រូវគ្នាជាមួយតារានិករផ្សេងទៀត" data-en="Select any sign to see live compatibility scores and incompatible matches across all 12 signs">ចុចលើតារានិករណាមួយដើម្បីមើលភាគរយត្រូវគ្នា និងមិនត្រូវគ្នាជាមួយតារានិករផ្សេងទៀត</p>
+        </div>
+        <div class="explorer-filters" id="explorerFilters">
+          <button type="button" class="filter-pill active" data-filter="all" data-km="ទាំង១២" data-en="All 12">ទាំង១២</button>
+          <button type="button" class="filter-pill good" data-filter="compatible" data-km="✓ ត្រូវគ្នា" data-en="✓ Compatible">✓ ត្រូវគ្នា</button>
+          <button type="button" class="filter-pill mid" data-filter="moderate" data-km="◐ មធ្យម" data-en="◐ Moderate">◐ មធ្យម</button>
+          <button type="button" class="filter-pill bad" data-filter="incompatible" data-km="✕ មិនត្រូវគ្នា" data-en="✕ Incompatible">✕ មិនត្រូវគ្នា</button>
+        </div>
+        <div class="zodiac-grid" id="zodiacGrid"></div>
+        <div class="zodiac-detail-box" id="zodiacDetailBox"></div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div><span class="about-icon">✦</span><h2 data-km="អំពី PalmVision AI" data-en="About PalmVision AI">អំពី PalmVision AI</h2></div>
+      <p data-km="នេះជាគំរូផ្ទាំងគ្រប់គ្រងសម្រាប់បង្ហាញលំហូរការងារភាពត្រូវគ្នា។ មុខងារស្កេននៅក្នុងគំរូនេះជាការបង្ហាញសាកល្បងប៉ុណ្ណោះ មិនធ្វើការសម្គាល់បាតដៃពិត ឬរក្សាទុកទិន្នន័យជីវមាត្រទេ។" data-en="This is a dashboard prototype for demonstrating a matching workflow. The scan interaction is simulated only; it does not perform real palm identification or store biometric data.">នេះជាគំរូផ្ទាំងគ្រប់គ្រងសម្រាប់បង្ហាញលំហូរការងារភាពត្រូវគ្នា។ មុខងារស្កេននៅក្នុងគំរូនេះជាការបង្ហាញសាកល្បងប៉ុណ្ណោះ មិនធ្វើការសម្គាល់បាតដៃពិត ឬរក្សាទុកទិន្នន័យជីវមាត្រទេ។</p>
+    </section>
+  </main>
+  <footer><span>© 2026 PalmVision AI</span><span data-km="គំរូសាកល្បង • មិនមែនប្រព័ន្ធសម្គាល់ពិត" data-en="Demo prototype • Not a real recognition system">គំរូសាកល្បង • មិនមែនប្រព័ន្ធសម្គាល់ពិត</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
